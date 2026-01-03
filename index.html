@@ -172,10 +172,10 @@
             cursor: pointer;
         }
 
-        /* Hero Section - Redesigned to show service options */
+        /* Hero Section - Updated for black text and lighter background */
         .hero {
-            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-            color: white;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            color: var(--dark);
             padding: 8rem 0 5rem;
             margin-top: 70px;
         }
@@ -188,14 +188,14 @@
         .hero-content h1 {
             font-size: 3.2rem;
             margin-bottom: 1.5rem;
-            color: white;
+            color: var(--dark); /* Changed to black/dark color */
         }
 
         .hero-content p {
             font-size: 1.2rem;
             max-width: 800px;
             margin: 0 auto 2rem;
-            opacity: 0.9;
+            color: var(--gray);
         }
 
         /* Service Options Grid */
@@ -245,6 +245,7 @@
         .service-option h3 {
             font-size: 1.8rem;
             margin-bottom: 1rem;
+            color: var(--dark);
         }
 
         .service-option p {
@@ -329,60 +330,75 @@
             text-align: center;
         }
 
-        /* Contact Section */
+        /* Contact Section - Updated without form */
         .contact-section {
             background-color: #f1f5f9;
         }
 
         .contact-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
         }
 
         .contact-info h3 {
             color: var(--primary);
             margin-bottom: 1.5rem;
+            font-size: 2.2rem;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            color: var(--gray);
         }
 
         .contact-details {
             list-style: none;
             margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            width: 100%;
         }
 
         .contact-details li {
             display: flex;
+            flex-direction: column;
             align-items: center;
             margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
         }
 
         .contact-details i {
             background-color: var(--primary);
             color: white;
-            width: 40px;
-            height: 40px;
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-right: 1rem;
+            margin-bottom: 1rem;
             flex-shrink: 0;
+            font-size: 1.5rem;
         }
 
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            margin-bottom: 1.2rem;
-            border: 1px solid var(--light-gray);
-            border-radius: var(--border-radius);
-            font-family: 'Poppins', sans-serif;
-            font-size: 1rem;
+        .contact-details div {
+            text-align: center;
         }
 
-        .contact-form textarea {
-            min-height: 150px;
-            resize: vertical;
+        .contact-details strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-size: 1.1rem;
         }
 
         /* Footer */
@@ -485,6 +501,10 @@
                 flex-direction: column;
                 text-align: center;
             }
+            
+            .contact-details {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* Animation for scroll reveal */
@@ -521,6 +541,56 @@
             font-size: 1.1rem;
             color: var(--gray);
             line-height: 1.8;
+        }
+        
+        /* Call to Action */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+        }
+        
+        .cta-content h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .cta-buttons .btn {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .cta-buttons .btn:hover {
+            background-color: var(--light-gray);
+            color: var(--primary-dark);
+        }
+        
+        .cta-buttons .btn-outline {
+            background-color: transparent;
+            border-color: white;
+            color: white;
+        }
+        
+        .cta-buttons .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
         }
     </style>
 </head>
@@ -625,7 +695,7 @@
                                 <li><i class="fas fa-check"></i> Basic SEO optimization</li>
                             </ul>
                             <div class="package-actions">
-                                <a href="#contact" class="btn">Get Started</a>
+                                <a href="#contact" class="btn">Contact Us</a>
                             </div>
                         </div>
                     </div>
@@ -648,7 +718,7 @@
                                 <li><i class="fas fa-check"></i> Customer attraction focused</li>
                             </ul>
                             <div class="package-actions">
-                                <a href="#contact" class="btn">Get Started</a>
+                                <a href="#contact" class="btn">Contact Us</a>
                             </div>
                         </div>
                     </div>
@@ -699,7 +769,7 @@
                                 <li><i class="fas fa-check"></i> Email hosting</li>
                             </ul>
                             <div class="package-actions">
-                                <a href="#contact" class="btn">Get Started</a>
+                                <a href="#contact" class="btn">Contact Us</a>
                             </div>
                         </div>
                     </div>
@@ -722,7 +792,7 @@
                                 <li><i class="fas fa-check"></i> Daily backups</li>
                             </ul>
                             <div class="package-actions">
-                                <a href="#contact" class="btn">Get Started</a>
+                                <a href="#contact" class="btn">Contact Us</a>
                             </div>
                         </div>
                     </div>
@@ -750,7 +820,7 @@
                                 <li><i class="fas fa-check"></i> Basic maintenance included</li>
                             </ul>
                             <div class="package-actions">
-                                <a href="#contact" class="btn">Get Started</a>
+                                <a href="#contact" class="btn">Contact Us</a>
                             </div>
                         </div>
                     </div>
@@ -773,7 +843,7 @@
                                 <li><i class="fas fa-check"></i> Free domain name</li>
                             </ul>
                             <div class="package-actions">
-                                <a href="#contact" class="btn">Get Started</a>
+                                <a href="#contact" class="btn">Contact Us</a>
                             </div>
                         </div>
                     </div>
@@ -782,24 +852,38 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Call to Action Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2>Ready to Elevate Your Online Presence?</h2>
+                <p>Contact High Hill today and let us help you build the perfect website for your business. Our team is ready to discuss your project and provide a solution that meets your needs and budget.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn">Contact Us Now</a>
+                    <a href="tel:+94772201106" class="btn btn-outline">Call Us: +94 77 220 1106</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section - Updated without form -->
     <section id="contact" class="contact-section">
         <div class="container">
             <div class="section-title reveal">
-                <h2>Contact Us</h2>
-                <p>Get in touch to discuss your web development needs</p>
+                <h2>Contact Information</h2>
+                <p>Get in touch with us through any of these channels</p>
             </div>
 
             <div class="contact-container">
                 <div class="contact-info reveal">
-                    <h3>Get In Touch</h3>
-                    <p>Ready to elevate your online presence? Contact High Hill Web Development today. Our team is ready to help you build the perfect website for your business needs.</p>
+                    <h3>Contact High Hill Web Development</h3>
+                    <p>We're here to help you with all your web development and hosting needs. Reach out to us through any of the following methods:</p>
                     
                     <ul class="contact-details">
                         <li>
                             <i class="fas fa-phone-alt"></i>
                             <div>
-                                <strong>Phone Numbers:</strong><br>
+                                <strong>Phone Numbers</strong><br>
                                 +94 77 220 1106<br>
                                 +94 76 770 4600<br>
                                 +94 72 552 5037
@@ -808,40 +892,19 @@
                         <li>
                             <i class="fas fa-envelope"></i>
                             <div>
-                                <strong>Email:</strong><br>
+                                <strong>Email Address</strong><br>
                                 vethum.nimsanduv@gmail.com
                             </div>
                         </li>
                         <li>
                             <i class="fas fa-clock"></i>
                             <div>
-                                <strong>Business Hours:</strong><br>
+                                <strong>Business Hours</strong><br>
                                 Monday - Friday: 9am - 6pm<br>
                                 Saturday: 10am - 2pm
                             </div>
                         </li>
                     </ul>
-                </div>
-
-                <div class="contact-form reveal">
-                    <h3>Send us a Message</h3>
-                    <form id="contactForm">
-                        <input type="text" placeholder="Your Name" required>
-                        <input type="email" placeholder="Your Email" required>
-                        <input type="tel" placeholder="Your Phone Number">
-                        <select required style="width: 100%; padding: 0.8rem 1rem; margin-bottom: 1.2rem; border: 1px solid var(--light-gray); border-radius: var(--border-radius); font-family: 'Poppins', sans-serif; font-size: 1rem; color: var(--gray);">
-                            <option value="" disabled selected>Select a Service</option>
-                            <option value="web-building-basic">Web Building - Basic Pack</option>
-                            <option value="web-building-standard">Web Building - Standard Pack</option>
-                            <option value="web-building-advance">Web Building - Advance Pack</option>
-                            <option value="hosting-starter">Web Hosting - Starter Pack</option>
-                            <option value="hosting-advance">Web Hosting - Advance Pack</option>
-                            <option value="free-website-basic">Free Website - Basic Pack</option>
-                            <option value="free-website-advance">Free Website - Advance Pack</option>
-                        </select>
-                        <textarea placeholder="Your Message" required></textarea>
-                        <button type="submit" class="btn" style="width: 100%;">Send Message</button>
-                    </form>
                 </div>
             </div>
         </div>
@@ -886,14 +949,6 @@
                 navLinks.classList.remove('active');
                 mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
             });
-        });
-
-        // Form submission
-        const contactForm = document.getElementById('contactForm');
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('Thank you for your message! We will contact you soon.');
-            contactForm.reset();
         });
 
         // Scroll reveal animation
