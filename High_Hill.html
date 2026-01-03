@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High Hill | Professional Web Development & Hosting</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0ea5e9;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background-color: var(--accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background-color: var(--primary);
+            color: white;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .highlight {
+            color: var(--primary);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Hero Section - Redesigned to show service options */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 8rem 0 5rem;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        /* Service Options Grid */
+        .service-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-option {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+
+        .service-option:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-option:nth-child(2) {
+            border-top-color: var(--secondary);
+        }
+
+        .service-option:nth-child(3) {
+            border-top-color: var(--accent);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .service-option:nth-child(2) .service-icon {
+            color: var(--secondary);
+        }
+
+        .service-option:nth-child(3) .service-icon {
+            color: var(--accent);
+        }
+
+        .service-option h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-option p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Services Section */
+        .service-category {
+            margin-bottom: 4rem;
+        }
+
+        .service-category h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .package {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+
+        .package:hover {
+            transform: translateY(-10px);
+        }
+
+        .package-header {
+            padding: 1.5rem;
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .package-header h4 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .package-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .package-body {
+            padding: 1.5rem;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .package-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+        }
+
+        .package-features li:last-child {
+            border-bottom: none;
+        }
+
+        .package-features i {
+            color: var(--success);
+            margin-right: 0.5rem;
+        }
+
+        .package-actions {
+            text-align: center;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: #f1f5f9;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-details {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-details i {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-logo h2 {
+            color: white;
+            margin: 0;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--light-gray);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 1.5rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .hero {
+                padding: 7rem 0 3rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .service-options {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Animation for scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Company Description */
+        .company-description {
+            background-color: white;
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .description-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .description-content h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .description-content p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container container">
+            <div class="logo">
+                <i class="fas fa-mountain"></i>
+                <h1>High<span>Hill</span></h1>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">All Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section with Service Options -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1>Choose Your Perfect <span class="highlight">Web Solution</span></h1>
+                <p>High Hill offers three comprehensive service paths to elevate your online presence. Select the option that best fits your business needs.</p>
+            </div>
+            
+            <div class="service-options">
+                <!-- Web Building Option -->
+                <div class="service-option reveal" id="web-building-option">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Web Building</h3>
+                    <p>Custom-built websites from simple one-page designs to complex multi-page platforms with backend integration.</p>
+                    <a href="#web-building" class="btn">View Building Plans</a>
+                </div>
+                
+                <!-- Web Hosting Option -->
+                <div class="service-option reveal" id="web-hosting-option">
+                    <div class="service-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Web Hosting</h3>
+                    <p>Reliable hosting with maintenance, free domains, and regular updates to keep your website running smoothly.</p>
+                    <a href="#web-hosting" class="btn">View Hosting Plans</a>
+                </div>
+                
+                <!-- Free Website Option -->
+                <div class="service-option reveal" id="free-website-option">
+                    <div class="service-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Free Website</h3>
+                    <p>Get a professional website at no upfront cost with affordable monthly payments for hosting and maintenance.</p>
+                    <a href="#free-website" class="btn">View Free Website Plans</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Company Description -->
+    <section class="company-description">
+        <div class="container">
+            <div class="description-content">
+                <h2>About High Hill Web Development</h2>
+                <p>At High Hill, we specialize in creating powerful, responsive websites that help businesses establish and grow their online presence. With our comprehensive range of services from custom web development to reliable hosting solutions, we provide everything you need to succeed in the digital world. Our team combines technical expertise with creative design to deliver websites that are not only visually stunning but also optimized for performance and user experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Our Complete Service Plans</h2>
+                <p>Detailed packages for every business need and budget</p>
+            </div>
+
+            <!-- Web Building Services -->
+            <div class="service-category reveal" id="web-building">
+                <h3><i class="fas fa-code"></i> Web Building</h3>
+                <div class="packages">
+                    <!-- Basic Pack -->
+                    <div class="package">
+                        <div class="package-header">
+                            <h4>Basic Pack</h4>
+                            <div class="package-price">30,000 LKR</div>
+                        </div>
+                        <div class="package-body">
+                            <p>Perfect for small businesses needing a simple online presence</p>
+                            <ul class="package-features">
+                                <li><i class="fas fa-check"></i> 1-page professional website</li>
+                                <li><i class="fas fa-check"></i> Attractive design</li>
+                                <li><i class="fas fa-check"></i> Business information display</li>
+                                <li><i class="fas fa-check"></i> Mobile responsive</li>
+                                <li><i class="fas fa-check"></i> Basic SEO optimization</li>
+                            </ul>
+                            <div class="package-actions">
+                                <a href="#contact" class="btn">Get Started</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Standard Pack -->
+                    <div class="package">
+                        <div class="package-header" style="background-color: var(--secondary);">
+                            <h4>Standard Pack</h4>
+                            <div class="package-price">150,000 LKR</div>
+                        </div>
+                        <div class="package-body">
+                            <p>Ideal for growing businesses with more content needs</p>
+                            <ul class="package-features">
+                                <li><i class="fas fa-check"></i> 5-7 page website</li>
+                                <li><i class="fas fa-check"></i> All business information pages</li>
+                                <li><i class="fas fa-check"></i> Call-to-action buttons</li>
+                                <li><i class="fas fa-check"></i> Service information page</li>
+                                <li><i class="fas fa-check"></i> Contact information page</li>
+                                <li><i class="fas fa-check"></i> Mobile & computer responsive</li>
+                                <li><i class="fas fa-check"></i> Customer attraction focused</li>
+                            </ul>
+                            <div class="package-actions">
+                                <a href="#contact" class="btn">Get Started</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advance Pack -->
+                    <div class="package">
+                        <div class="package-header" style="background-color: var(--accent);">
+                            <h4>Advance Pack</h4>
+                            <div class="package-price">Custom Quote</div>
+                        </div>
+                        <div class="package-body">
+                            <p>Complete solution for businesses needing advanced functionality</p>
+                            <ul class="package-features">
+                                <li><i class="fas fa-check"></i> Everything in Standard Pack</li>
+                                <li><i class="fas fa-check"></i> Backend integration</li>
+                                <li><i class="fas fa-check"></i> Free upload services</li>
+                                <li><i class="fas fa-check"></i> Multi-page website</li>
+                                <li><i class="fas fa-check"></i> 3 free bug fixing sessions</li>
+                                <li><i class="fas fa-check"></i> Database integration</li>
+                                <li><i class="fas fa-check"></i> Advanced security features</li>
+                            </ul>
+                            <div class="package-actions">
+                                <a href="#contact" class="btn">Get Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Web Hosting Services -->
+            <div class="service-category reveal" id="web-hosting">
+                <h3><i class="fas fa-server"></i> Web Hosting</h3>
+                <div class="packages">
+                    <!-- Starter Hosting -->
+                    <div class="package">
+                        <div class="package-header">
+                            <h4>Starter Pack</h4>
+                            <div class="package-price">5,000 LKR/month</div>
+                        </div>
+                        <div class="package-body">
+                            <p>Perfect for small websites with basic hosting needs</p>
+                            <ul class="package-features">
+                                <li><i class="fas fa-check"></i> Launch website with less than 5 pages</li>
+                                <li><i class="fas fa-check"></i> Free domain name</li>
+                                <li><i class="fas fa-check"></i> Website maintenance included</li>
+                                <li><i class="fas fa-check"></i> 99.9% uptime guarantee</li>
+                                <li><i class="fas fa-check"></i> Basic security protection</li>
+                                <li><i class="fas fa-check"></i> Email hosting</li>
+                            </ul>
+                            <div class="package-actions">
+                                <a href="#contact" class="btn">Get Started</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advance Hosting -->
+                    <div class="package">
+                        <div class="package-header" style="background-color: var(--secondary);">
+                            <h4>Advance Pack</h4>
+                            <div class="package-price">10,000 LKR/month</div>
+                        </div>
+                        <div class="package-body">
+                            <p>For businesses needing more resources and flexibility</p>
+                            <ul class="package-features">
+                                <li><i class="fas fa-check"></i> Launch website with 1-20 pages</li>
+                                <li><i class="fas fa-check"></i> Free domain name</li>
+                                <li><i class="fas fa-check"></i> Website maintenance included</li>
+                                <li><i class="fas fa-check"></i> 1 change per month to website</li>
+                                <li><i class="fas fa-check"></i> Enhanced security features</li>
+                                <li><i class="fas fa-check"></i> Priority support</li>
+                                <li><i class="fas fa-check"></i> Daily backups</li>
+                            </ul>
+                            <div class="package-actions">
+                                <a href="#contact" class="btn">Get Started</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Free Website Services -->
+            <div class="service-category reveal" id="free-website">
+                <h3><i class="fas fa-gift"></i> Free Website</h3>
+                <div class="packages">
+                    <!-- Basic Free Website -->
+                    <div class="package">
+                        <div class="package-header">
+                            <h4>Basic Pack</h4>
+                            <div class="package-price">5,500 LKR/month</div>
+                        </div>
+                        <div class="package-body">
+                            <p>Get a free basic website with monthly hosting</p>
+                            <ul class="package-features">
+                                <li><i class="fas fa-check"></i> Free 1-page website (Basic Pack)</li>
+                                <li><i class="fas fa-check"></i> Hosted on Starter Hosting</li>
+                                <li><i class="fas fa-check"></i> Website codes not provided directly</li>
+                                <li><i class="fas fa-check"></i> Website launched under your name</li>
+                                <li><i class="fas fa-check"></i> Monthly activation fee</li>
+                                <li><i class="fas fa-check"></i> Basic maintenance included</li>
+                            </ul>
+                            <div class="package-actions">
+                                <a href="#contact" class="btn">Get Started</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advance Free Website -->
+                    <div class="package">
+                        <div class="package-header" style="background-color: var(--accent);">
+                            <h4>Advance Pack</h4>
+                            <div class="package-price">10,666 LKR/month</div>
+                        </div>
+                        <div class="package-body">
+                            <p>Premium website with advanced hosting included</p>
+                            <ul class="package-features">
+                                <li><i class="fas fa-check"></i> Free 5-7 page website (Standard Pack)</li>
+                                <li><i class="fas fa-check"></i> Hosted on Advance Hosting</li>
+                                <li><i class="fas fa-check"></i> Website codes not provided directly</li>
+                                <li><i class="fas fa-check"></i> Website launched under your name</li>
+                                <li><i class="fas fa-check"></i> 1 change per month to website</li>
+                                <li><i class="fas fa-check"></i> Priority maintenance included</li>
+                                <li><i class="fas fa-check"></i> Free domain name</li>
+                            </ul>
+                            <div class="package-actions">
+                                <a href="#contact" class="btn">Get Started</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Contact Us</h2>
+                <p>Get in touch to discuss your web development needs</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info reveal">
+                    <h3>Get In Touch</h3>
+                    <p>Ready to elevate your online presence? Contact High Hill Web Development today. Our team is ready to help you build the perfect website for your business needs.</p>
+                    
+                    <ul class="contact-details">
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Phone Numbers:</strong><br>
+                                +94 77 220 1106<br>
+                                +94 76 770 4600<br>
+                                +94 72 552 5037
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email:</strong><br>
+                                vethum.nimsanduv@gmail.com
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Business Hours:</strong><br>
+                                Monday - Friday: 9am - 6pm<br>
+                                Saturday: 10am - 2pm
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="contact-form reveal">
+                    <h3>Send us a Message</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <input type="tel" placeholder="Your Phone Number">
+                        <select required style="width: 100%; padding: 0.8rem 1rem; margin-bottom: 1.2rem; border: 1px solid var(--light-gray); border-radius: var(--border-radius); font-family: 'Poppins', sans-serif; font-size: 1rem; color: var(--gray);">
+                            <option value="" disabled selected>Select a Service</option>
+                            <option value="web-building-basic">Web Building - Basic Pack</option>
+                            <option value="web-building-standard">Web Building - Standard Pack</option>
+                            <option value="web-building-advance">Web Building - Advance Pack</option>
+                            <option value="hosting-starter">Web Hosting - Starter Pack</option>
+                            <option value="hosting-advance">Web Hosting - Advance Pack</option>
+                            <option value="free-website-basic">Free Website - Basic Pack</option>
+                            <option value="free-website-advance">Free Website - Advance Pack</option>
+                        </select>
+                        <textarea placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-logo">
+                <h2>High<span>Hill</span></h2>
+                <p>Web Development & Hosting Company</p>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 High Hill Web Development. All rights reserved.</p>
+            </div>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will contact you soon.');
+            contactForm.reset();
+        });
+
+        // Scroll reveal animation
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Initial call to check elements in view on page load
+        window.addEventListener('load', revealOnScroll);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Highlight service option when scrolled to
+        const observerOptions = {
+            threshold: 0.3
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Remove active class from all service options
+                    document.querySelectorAll('.service-option').forEach(option => {
+                        option.classList.remove('active-service');
+                    });
+                    
+                    // Add active class to corresponding service option
+                    const serviceOption = document.getElementById(`${entry.target.id}-option`);
+                    if (serviceOption) {
+                        serviceOption.classList.add('active-service');
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observe service sections
+        document.querySelectorAll('.service-category').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
